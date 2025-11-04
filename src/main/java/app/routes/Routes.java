@@ -7,12 +7,12 @@ import static io.javalin.apibuilder.ApiBuilder.*;
 public class Routes {
 
         CandidateRoutes candidateRoutes = new CandidateRoutes();
+        ReportRoutes reportRoutes = new ReportRoutes();
 
     public EndpointGroup getRoutes(){
         return () -> {
             path("/candidates",candidateRoutes.getCandidateRoutes());
-            //Lav din egne paths
-            //path("/poem", poemRoutes.getRoutes());
+            path("/reports", reportRoutes.getReportRoutes());
         };
     }
 

@@ -34,3 +34,6 @@ PUT http://localhost:7007//api/v1/candidates/2/skills/2
 
 ### GetCandidatesByCategory
 GET http://localhost:7007//api/v1/candidates?category=prog_lang
+
+### GetTopTalent
+GET http://localhost:7007//api/v1/reports/candidates/top-by-popularity

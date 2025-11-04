@@ -23,7 +23,7 @@ import java.util.Map;
 
 public class CandidateController {
 
-    private EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
+    EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
     CandidateDAO candidateDAO = new CandidateDAO(emf);
     SkillDAO skillDAO = new SkillDAO(emf);
     ApiServices apiServices = new ApiServices();
