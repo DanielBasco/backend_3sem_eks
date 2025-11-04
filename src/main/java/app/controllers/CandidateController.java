@@ -6,12 +6,14 @@ import app.daos.SkillDAO;
 import app.dtos.CandidateDTO;
 import app.entities.Candidate;
 import app.entities.Skill;
+import app.entities.SpecificSkill;
 import app.exceptions.ApiException;
 import app.mappers.CandidateMapper;
 import io.javalin.http.Context;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CandidateController {
@@ -38,6 +40,29 @@ public class CandidateController {
     public void getAll(Context ctx){
         try{
             List<Candidate> candidates = candidateDAO.getAll();
+            List<Candidate> matchedCandidates = new ArrayList<>();
+
+            //Us4 get candidates by category
+            String categoryParam = ctx.queryParam("category");
+            if(categoryParam != null){
+                try{
+                    SpecificSkill specificSkill = SpecificSkill.valueOf(categoryParam.toUpperCase());
+
+                    candidates.forEach(candidate->{
+                        if(candidate.getSkills() != null && candidate.getSkills().stream().
+                                anyMatch(skill -> skill.getSpecificSkill() == specificSkill)) {
+                            matchedCandidates.add(candidate);
+                        }
+                    });
+
+                    if(!matchedCandidates.isEmpty()){
+                        candidates =  matchedCandidates;
+                    }
+
+                } catch (IllegalArgumentException e){
+                    throw new ApiException(400, "Invalid category");
+                }
+            }
 
             List<CandidateDTO> candidateDTOS = candidates.
                     stream().map(c -> CandidateMapper.toDTO(c)).toList();
@@ -103,6 +128,12 @@ public class CandidateController {
         } catch (Exception e){
             throw new ApiException(400, e.getMessage());
         }
+    }
+
+    public void findCandidatesBySkill(Context ctx){
+
+
+
     }
 
 }

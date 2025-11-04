@@ -30,4 +30,7 @@ Content-Type: application/json
 DELETE http://localhost:7007//api/v1/candidates/1
 
 ### AddSkillToCandidate
-PUT http://localhost:7007//api/v1/candidates/1/skills/1
+PUT http://localhost:7007//api/v1/candidates/2/skills/2
+
+### GetCandidatesByCategory
+GET http://localhost:7007//api/v1/candidates?category=prog_lang

@@ -17,6 +17,7 @@ public class CandidateRoutes {
              get("/{id}", ctx -> candidateController.getById(ctx));
              delete("/{id}", ctx -> candidateController.delete(ctx));
              put("/{candidateId}/skills/{skillId}", ctx -> candidateController.addSkillToCandidate(ctx));
+
          };
      }
 }
