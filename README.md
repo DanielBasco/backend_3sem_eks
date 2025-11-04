@@ -1,0 +1,3 @@
+- Under my test folder i have candidate.http where all the endpoints can be tested (The reports endpoint also in there)
+- In my populator i have created skills and entities.
+- I have hibernateconfig to update
