@@ -1,0 +1,33 @@
+### CREATE candidate
+POST http://localhost:7007//api/v1/candidates
+Content-Type: application/json
+
+{
+  "name": "Daniel",
+  "phone": "52505050",
+  "educationBackground": "Python in gymnasium"
+}
+
+
+### GetAll
+GET http://localhost:7007//api/v1/candidates
+
+
+### GetById
+GET http://localhost:7007//api/v1/candidates/1
+
+### Update
+PUT http://localhost:7007//api/v1/candidates/1
+Content-Type: application/json
+
+{
+  "name": "Jesper",
+  "phone": "52505050",
+  "educationBackground": "Javalin"
+}
+
+### Delete
+DELETE http://localhost:7007//api/v1/candidates/1
+
+### AddSkillToCandidate
+PUT http://localhost:7007//api/v1/candidates/1/skills/1

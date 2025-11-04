@@ -21,7 +21,7 @@ public class Candidate {
     private String phone;
     private String educationBackground;
 
-    @ManyToMany()
+    @ManyToMany(cascade =  {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.EAGER)
     @JoinTable(
             name = "candidate_skill",
             joinColumns = @JoinColumn(name = "candidate_id"),

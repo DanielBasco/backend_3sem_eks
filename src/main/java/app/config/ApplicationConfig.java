@@ -2,7 +2,6 @@ package app.config;
 
 import app.Main;
 import app.routes.Routes;
-import app.security.controllers.SecurityController;
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.HttpStatus;
@@ -17,7 +16,6 @@ public class ApplicationConfig {
 
     private static final Logger logger = LoggerFactory.getLogger(ApplicationConfig.class);
     private static final Logger debugLogger = LoggerFactory.getLogger("app");
-    private static SecurityController securityController = new SecurityController.getInstance();
     private static ApplicationConfig appConfig;
 
     public static void configuration(JavalinConfig config){
@@ -61,8 +59,6 @@ public class ApplicationConfig {
             throw new InternalServerErrorResponse("Off limits!", msg);
         });
 
-        app.beforeMatched(securityController.authenticate());
-        app.beforeMatched(securityController.authorize());
 
         app.start(port);
         return appConfig;

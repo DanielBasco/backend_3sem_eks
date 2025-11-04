@@ -24,7 +24,7 @@ public class Skill {
     private SpecificSkill specificSkill;
     private String description;
 
-    @ManyToMany(mappedBy = "skill")
+    @ManyToMany(mappedBy = "skills", fetch = FetchType.EAGER)
     private Set<Candidate> candidates;
 
     public Skill addCandidate(Candidate candidate) {

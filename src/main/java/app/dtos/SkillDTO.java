@@ -8,7 +8,5 @@ public class SkillDTO {
 
     private long id;
     private String name;
-    private SpecificSkill specificSkill;
-    private String description;
 
 }
