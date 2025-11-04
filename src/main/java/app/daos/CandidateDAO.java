@@ -21,9 +21,6 @@ public class CandidateDAO implements IDAO<Candidate, Long> {
     public List<Candidate> getAll() {
         try (EntityManager em = emf.createEntityManager()) {
             List<Candidate> candidates = em.createQuery("SELECT c FROM Candidate c", Candidate.class).getResultList();
-            if (candidates.isEmpty()) {
-                throw new EntityNotFoundException("No Candidate found");
-            }
             return candidates;
         } catch (Exception e) {
             throw new DatabaseException("Error getting all candidates in DB");

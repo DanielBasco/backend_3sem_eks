@@ -3,9 +3,7 @@ package app.controllers;
 import app.config.HibernateConfig;
 import app.daos.CandidateDAO;
 import app.daos.SkillDAO;
-import app.dtos.CandidateDTO;
-import app.dtos.DataDTO;
-import app.dtos.ListDataDTO;
+import app.dtos.*;
 import app.entities.Candidate;
 import app.entities.Skill;
 import app.entities.SpecificSkill;
@@ -90,8 +88,9 @@ public class CandidateController {
                    filter(dto -> candidate.getSkills() != null && candidate.getSkills().stream().
                            anyMatch(skill -> skill.getSpecificSkill().name().equalsIgnoreCase(dto.getCategoryKey()))).toList();
 
-            Map<CandidateDTO, List<DataDTO>> result = new HashMap<>();
-            result.put(CandidateMapper.toDTO(candidate), dataDTO);
+            CandidateWithDataDTO result = new CandidateWithDataDTO();
+            result.setCandidate(CandidateMapper.toDTO(candidate));
+            result.setDataDTOs(dataDTO);
 
             ctx.status(200).json(result);
         } catch (Exception e){

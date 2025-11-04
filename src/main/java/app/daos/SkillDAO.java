@@ -20,8 +20,6 @@ public class SkillDAO implements IDAO<Skill, Long>{
     public List<Skill> getAll() {
         try(EntityManager em = emf.createEntityManager()) {
             List<Skill> skills = em.createQuery("SELECT s FROM Skill s", Skill.class).getResultList();
-            if(skills.isEmpty()) { throw new EntityNotFoundException("No skills found from DB");
-            }
             return skills;
         } catch (Exception e) {
             throw new DatabaseException("Error getting all skills from DB");
