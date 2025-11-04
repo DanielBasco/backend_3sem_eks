@@ -4,23 +4,29 @@ import app.config.HibernateConfig;
 import app.daos.CandidateDAO;
 import app.daos.SkillDAO;
 import app.dtos.CandidateDTO;
+import app.dtos.DataDTO;
+import app.dtos.ListDataDTO;
 import app.entities.Candidate;
 import app.entities.Skill;
 import app.entities.SpecificSkill;
 import app.exceptions.ApiException;
 import app.mappers.CandidateMapper;
+import app.services.ApiServices;
 import io.javalin.http.Context;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class CandidateController {
 
     private EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
     CandidateDAO candidateDAO = new CandidateDAO(emf);
     SkillDAO skillDAO = new SkillDAO(emf);
+    ApiServices apiServices = new ApiServices();
 
 
     public void create(Context ctx){
@@ -77,7 +83,17 @@ public class CandidateController {
         try {
             Long id = Long.parseLong(ctx.pathParam("id"));
             Candidate candidate = candidateDAO.getById(id);
-            ctx.status(200).json(CandidateMapper.toDTO(candidate));
+
+            //US 5 External api
+            ListDataDTO listDataDTO = apiServices.fetchDataFromAPI();
+            List<DataDTO> dataDTO = listDataDTO.getData().stream().
+                   filter(dto -> candidate.getSkills() != null && candidate.getSkills().stream().
+                           anyMatch(skill -> skill.getSpecificSkill().name().equalsIgnoreCase(dto.getCategoryKey()))).toList();
+
+            Map<CandidateDTO, List<DataDTO>> result = new HashMap<>();
+            result.put(CandidateMapper.toDTO(candidate), dataDTO);
+
+            ctx.status(200).json(result);
         } catch (Exception e){
             throw new ApiException(400, e.getMessage());
         }

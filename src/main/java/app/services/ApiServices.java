@@ -1,6 +1,9 @@
 package app.services;
 
+import app.dtos.ListDataDTO;
 import app.exceptions.ApiException;
+import app.utils.Utils;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -8,6 +11,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 public class ApiServices {
+
+    private final ObjectMapper objectMapper = new Utils().getObjectMapper();
 
     public String fetchFromApi(String Uri){
         // sende HTTP-forespørgsler (GET, POST osv.) til en server.
@@ -34,4 +39,16 @@ public class ApiServices {
             throw new ApiException(500, e.getMessage());
         }
     }
+
+    public ListDataDTO fetchDataFromAPI(){
+        String uri ="https://apiprovider.cphbusinessapps.dk/api/v1/skills/stats?slugs=java,spring-boot,postgresql";
+
+        String jsonResponse = fetchFromApi(uri);
+        try{
+            return objectMapper.readValue(jsonResponse, ListDataDTO.class);
+        } catch (Exception e){
+            throw new ApiException(500, e.getMessage());
+        }
+    }
+
 }
